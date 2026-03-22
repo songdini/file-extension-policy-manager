@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File Extension Policy Preview</title>
+    <link rel="stylesheet" href="../app/public/css/style.css" />
+    <style>
+      .page-shell {
+        padding: 18px;
+      }
+
+      .app-frame {
+        max-width: 1200px;
+      }
+
+      .hero {
+        padding-bottom: 34px;
+      }
+
+      .tag-panel {
+        min-height: 260px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="bg-orb bg-orb--left" aria-hidden="true"></div>
+      <div class="bg-orb bg-orb--right" aria-hidden="true"></div>
+
+      <div class="app-frame">
+        <header class="app-chrome">
+          <div class="chrome-dots" aria-hidden="true">
+            <span class="chrome-dots__item chrome-dots__item--pink"></span>
+            <span class="chrome-dots__item chrome-dots__item--yellow"></span>
+            <span class="chrome-dots__item chrome-dots__item--green"></span>
+          </div>
+
+          <div class="chrome-actions">
+            <span class="chrome-chip">Policy Board</span>
+          </div>
+        </header>
+
+        <div class="workspace">
+          <main class="main-stage">
+            <header class="hero">
+              <div class="hero__header">
+                <div>
+                  <p class="hero__eyebrow">Extension Block Manager</p>
+                  <h1 class="hero__title">파일 확장자 차단</h1>
+                </div>
+              </div>
+              <p class="hero__description">
+                파일 확장자에 따라 업로드를 제한할 수 있도록, 고정 확장자와 커스텀 확장자를
+                한 화면에서 관리합니다.
+              </p>
+            </header>
+
+            <div class="content-grid">
+              <section class="panel panel--fixed">
+                <div class="panel__header">
+                  <div>
+                    <p class="panel__eyebrow">Pinned Rules</p>
+                    <h2 class="panel__title">고정 확장자</h2>
+                  </div>
+                  <span class="panel__chip">즉시 저장</span>
+                </div>
+                <p class="panel__description">
+                  체크하면 해당 확장자가 차단되며, 변경 즉시 서버에 저장됩니다.
+                </p>
+
+                <div class="fixed-grid">
+                  <label class="extension-toggle is-checked">
+                    <input class="extension-toggle__input" type="checkbox" checked />
+                    <span class="extension-toggle__indicator" aria-hidden="true"></span>
+                    <span class="extension-toggle__label">.bat</span>
+                  </label>
+                  <label class="extension-toggle is-checked">
+                    <input class="extension-toggle__input" type="checkbox" checked />
+                    <span class="extension-toggle__indicator" aria-hidden="true"></span>
+                    <span class="extension-toggle__label">.cmd</span>
+                  </label>
+                  <label class="extension-toggle">
+                    <input class="extension-toggle__input" type="checkbox" />
+                    <span class="extension-toggle__indicator" aria-hidden="true"></span>
+                    <span class="extension-toggle__label">.com</span>
+                  </label>
+                  <label class="extension-toggle">
+                    <input class="extension-toggle__input" type="checkbox" />
+                    <span class="extension-toggle__indicator" aria-hidden="true"></span>
+                    <span class="extension-toggle__label">.cpl</span>
+                  </label>
+                  <label class="extension-toggle">
+                    <input class="extension-toggle__input" type="checkbox" />
+                    <span class="extension-toggle__indicator" aria-hidden="true"></span>
+                    <span class="extension-toggle__label">.exe</span>
+                  </label>
+                  <label class="extension-toggle is-checked">
+                    <input class="extension-toggle__input" type="checkbox" checked />
+                    <span class="extension-toggle__indicator" aria-hidden="true"></span>
+                    <span class="extension-toggle__label">.scr</span>
+                  </label>
+                  <label class="extension-toggle">
+                    <input class="extension-toggle__input" type="checkbox" />
+                    <span class="extension-toggle__indicator" aria-hidden="true"></span>
+                    <span class="extension-toggle__label">.js</span>
+                  </label>
+                </div>
+              </section>
+
+              <section class="panel panel--custom">
+                <div class="panel__header panel__header--space-between">
+                  <div>
+                    <p class="panel__eyebrow">Custom Rules</p>
+                    <h2 class="panel__title">커스텀 확장자</h2>
+                  </div>
+                  <span class="count-badge">현재 1/200</span>
+                </div>
+                <p class="panel__description">
+                  영문과 숫자만 입력할 수 있으며, 공백과 선행 점은 자동 정리됩니다.
+                </p>
+
+                <form class="custom-form">
+                  <input class="custom-form__input" type="text" placeholder="예: zip" />
+                  <button class="custom-form__button" type="button">추가</button>
+                </form>
+
+                <div class="tag-panel">
+                  <div class="tag-panel__header">
+                    <span class="tag-panel__title">등록된 커스텀 확장자</span>
+                    <span class="tag-panel__meta">삭제는 X 버튼으로 수행됩니다.</span>
+                  </div>
+                  <ul class="tag-list">
+                    <li class="tag">
+                      <span class="tag__text">.sh</span>
+                      <button class="tag__delete" type="button">X</button>
+                    </li>
+                  </ul>
+                </div>
+              </section>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

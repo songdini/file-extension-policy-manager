@@ -10,7 +10,7 @@
 
   function normalizeExtensionInput(value) {
     return String(value || "")
-      .trim()
+      .replace(/\s+/g, "")
       .toLowerCase()
       .replace(/^\.+/, "");
   }
@@ -187,6 +187,11 @@
       });
   }
 
+  function handleCustomInputChange() {
+    const normalizedValue = normalizeExtensionInput(ui.getCustomInputValue());
+    ui.setCustomInputValue(normalizedValue);
+  }
+
   function handleCustomExtensionDelete(event) {
     const $button = $(event.currentTarget);
     const id = Number($button.data("id"));
@@ -214,6 +219,7 @@
   function bindEvents() {
     $(document).on("change", '[data-role="fixed-checkbox"]', handleFixedExtensionChange);
     $(document).on("submit", "#custom-extension-form", handleCustomExtensionSubmit);
+    $(document).on("input", "#custom-extension-input", handleCustomInputChange);
     $(document).on("click", '[data-role="delete-custom-button"]', handleCustomExtensionDelete);
   }
 

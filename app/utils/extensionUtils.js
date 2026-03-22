@@ -9,7 +9,7 @@ function normalizeExtension(value) {
     return "";
   }
 
-  return value.trim().toLowerCase().replace(/^\.+/, "");
+  return value.replace(/\s+/g, "").toLowerCase().replace(/^\.+/, "");
 }
 
 function normalizeBlockedValue(value) {

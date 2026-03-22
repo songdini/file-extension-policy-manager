@@ -8,77 +8,108 @@
   </head>
   <body>
     <div class="page-shell">
-      <main class="dashboard" aria-labelledby="page-title">
-        <header class="hero">
-          <p class="hero__eyebrow">Upload Security Policy</p>
-          <h1 id="page-title" class="hero__title">파일 확장자 차단</h1>
-          <p class="hero__description">
-            고정 확장자 차단 여부를 설정하고, 커스텀 확장자를 추가 또는 삭제할 수 있습니다.
-          </p>
+      <div class="bg-orb bg-orb--left" aria-hidden="true"></div>
+      <div class="bg-orb bg-orb--right" aria-hidden="true"></div>
+
+      <div class="app-frame">
+        <header class="app-chrome">
+          <div class="chrome-dots" aria-hidden="true">
+            <span class="chrome-dots__item chrome-dots__item--pink"></span>
+            <span class="chrome-dots__item chrome-dots__item--yellow"></span>
+            <span class="chrome-dots__item chrome-dots__item--green"></span>
+          </div>
+
+          <div class="chrome-actions">
+            <span class="chrome-chip">Policy Board</span>
+          </div>
         </header>
 
-        <div
-          id="status-message"
-          class="status-message"
-          role="status"
-          aria-live="polite"
-          hidden
-        ></div>
-
-        <div id="page-loading" class="loading-panel">
-          <span class="loading-panel__spinner" aria-hidden="true"></span>
-          <span>정책 정보를 불러오는 중입니다.</span>
-        </div>
-
-        <div id="page-content" class="content-grid is-loading">
-          <section class="panel">
-            <div class="panel__header">
-              <div>
-                <p class="panel__eyebrow">고정 정책</p>
-                <h2 class="panel__title">고정 확장자</h2>
+        <div class="workspace">
+          <main class="main-stage" aria-labelledby="page-title">
+            <header class="hero">
+              <div class="hero__header">
+                <div>
+                  <p class="hero__eyebrow">Extension Block Manager</p>
+                  <h2 id="page-title" class="hero__title">파일 확장자 차단</h2>
+                </div>
               </div>
+              <p class="hero__description">
+                파일 확장자에 따라 업로드를 제한할 수 있도록, 고정 확장자와 커스텀 확장자를
+                한 화면에서 관리합니다.
+              </p>
+            </header>
+
+            <div
+              id="status-message"
+              class="status-message"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+
+            <div id="page-loading" class="loading-panel">
+              <span class="loading-panel__spinner" aria-hidden="true"></span>
+              <span>정책 정보를 불러오는 중입니다.</span>
             </div>
-            <p class="panel__description">
-              체크하면 해당 확장자가 차단됩니다. 변경 즉시 저장됩니다.
-            </p>
-            <div id="fixed-extension-list" class="fixed-grid"></div>
-          </section>
 
-          <section class="panel">
-            <div class="panel__header panel__header--space-between">
-              <div>
-                <p class="panel__eyebrow">직접 추가</p>
-                <h2 class="panel__title">커스텀 확장자</h2>
-              </div>
-              <span id="custom-count" class="count-badge">현재 0/200</span>
+            <div id="page-content" class="content-grid is-loading">
+              <section class="panel panel--fixed">
+                <div class="panel__header">
+                  <div>
+                    <p class="panel__eyebrow">Pinned Rules</p>
+                    <h3 class="panel__title">고정 확장자</h3>
+                  </div>
+                  <span class="panel__chip">즉시 저장</span>
+                </div>
+                <p class="panel__description">
+                  체크하면 해당 확장자가 차단되며, 변경 즉시 서버에 저장됩니다.
+                </p>
+                <div id="fixed-extension-list" class="fixed-grid"></div>
+              </section>
+
+              <section class="panel panel--custom">
+                <div class="panel__header panel__header--space-between">
+                  <div>
+                    <p class="panel__eyebrow">Custom Rules</p>
+                    <h3 class="panel__title">커스텀 확장자</h3>
+                  </div>
+                  <span id="custom-count" class="count-badge">현재 0/200</span>
+                </div>
+                <p class="panel__description">
+                  영문과 숫자만 입력할 수 있으며, 공백과 선행 점은 자동 정리됩니다.
+                </p>
+
+                <form id="custom-extension-form" class="custom-form" novalidate>
+                  <label class="sr-only" for="custom-extension-input">커스텀 확장자 입력</label>
+                  <input
+                    id="custom-extension-input"
+                    class="custom-form__input"
+                    type="text"
+                    maxlength="20"
+                    autocomplete="off"
+                    placeholder="예: zip"
+                  />
+                  <button
+                    id="custom-extension-submit"
+                    class="custom-form__button"
+                    type="submit"
+                  >
+                    추가
+                  </button>
+                </form>
+
+                <div class="tag-panel">
+                  <div class="tag-panel__header">
+                    <span class="tag-panel__title">등록된 커스텀 확장자</span>
+                    <span class="tag-panel__meta">삭제는 X 버튼으로 수행됩니다.</span>
+                  </div>
+                  <ul id="custom-extension-list" class="tag-list"></ul>
+                </div>
+              </section>
             </div>
-            <p class="panel__description">
-              영문과 숫자만 입력할 수 있으며, 점(.)은 자동으로 제거됩니다.
-            </p>
-
-            <form id="custom-extension-form" class="custom-form" novalidate>
-              <label class="sr-only" for="custom-extension-input">커스텀 확장자 입력</label>
-              <input
-                id="custom-extension-input"
-                class="custom-form__input"
-                type="text"
-                maxlength="20"
-                autocomplete="off"
-                placeholder="예: zip"
-              />
-              <button
-                id="custom-extension-submit"
-                class="custom-form__button"
-                type="submit"
-              >
-                추가
-              </button>
-            </form>
-
-            <ul id="custom-extension-list" class="tag-list"></ul>
-          </section>
+          </main>
         </div>
-      </main>
+      </div>
     </div>
 
     <script src="/vendor/jquery.min.js"></script>

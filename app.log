@@ -1,0 +1,35 @@
+
+> file-extension-policy-manager@0.1.0 start
+> node app/server.js
+
+file-extension-policy-manager 서버가 3000번 포트에서 실행 중입니다.
+AppError: 데이터베이스 연결에 실패했습니다.
+    at normalizeMySqlError (C:\Users\user\Project\file-extension-policy-manager\app\middlewares\errorHandler.js:30:12)
+    at errorHandler (C:\Users\user\Project\file-extension-policy-manager\app\middlewares\errorHandler.js:53:27)
+    at Layer.handle_error (C:\Users\user\Project\file-extension-policy-manager\node_modules\express\lib\router\layer.js:71:5)
+    at trim_prefix (C:\Users\user\Project\file-extension-policy-manager\node_modules\express\lib\router\index.js:326:13)
+    at C:\Users\user\Project\file-extension-policy-manager\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\user\Project\file-extension-policy-manager\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\user\Project\file-extension-policy-manager\node_modules\express\lib\router\index.js:280:10)
+    at Layer.handle_error (C:\Users\user\Project\file-extension-policy-manager\node_modules\express\lib\router\layer.js:67:12)
+    at trim_prefix (C:\Users\user\Project\file-extension-policy-manager\node_modules\express\lib\router\index.js:326:13)
+    at C:\Users\user\Project\file-extension-policy-manager\node_modules\express\lib\router\index.js:286:9 {
+  statusCode: 503,
+  errorCode: 'DATABASE_UNAVAILABLE',
+  details: undefined
+}
+AppError: 데이터베이스 연결에 실패했습니다.
+    at normalizeMySqlError (C:\Users\user\Project\file-extension-policy-manager\app\middlewares\errorHandler.js:30:12)
+    at errorHandler (C:\Users\user\Project\file-extension-policy-manager\app\middlewares\errorHandler.js:53:27)
+    at Layer.handle_error (C:\Users\user\Project\file-extension-policy-manager\node_modules\express\lib\router\layer.js:71:5)
+    at trim_prefix (C:\Users\user\Project\file-extension-policy-manager\node_modules\express\lib\router\index.js:326:13)
+    at C:\Users\user\Project\file-extension-policy-manager\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\user\Project\file-extension-policy-manager\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\user\Project\file-extension-policy-manager\node_modules\express\lib\router\index.js:280:10)
+    at Layer.handle_error (C:\Users\user\Project\file-extension-policy-manager\node_modules\express\lib\router\layer.js:67:12)
+    at trim_prefix (C:\Users\user\Project\file-extension-policy-manager\node_modules\express\lib\router\index.js:326:13)
+    at C:\Users\user\Project\file-extension-policy-manager\node_modules\express\lib\router\index.js:286:9 {
+  statusCode: 503,
+  errorCode: 'DATABASE_UNAVAILABLE',
+  details: undefined
+}

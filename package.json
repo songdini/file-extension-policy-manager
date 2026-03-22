@@ -1,0 +1,20 @@
+{
+  "name": "file-extension-policy-manager",
+  "version": "0.1.0",
+  "private": true,
+  "description": "파일 업로드 보안 정책 관리 웹 애플리케이션",
+  "main": "app/server.js",
+  "scripts": {
+    "start": "node app/server.js",
+    "dev": "node --watch app/server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jquery": "^3.7.1",
+    "mysql2": "^3.14.0"
+  }
+}

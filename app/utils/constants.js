@@ -1,0 +1,11 @@
+const MAX_EXTENSION_LENGTH = 20;
+const MAX_CUSTOM_EXTENSION_COUNT = 200;
+const CUSTOM_EXTENSION_PATTERN = /^[a-z0-9]+$/;
+const FIXED_EXTENSIONS = ["bat", "cmd", "com", "cpl", "exe", "scr", "js"];
+
+module.exports = {
+  MAX_EXTENSION_LENGTH,
+  MAX_CUSTOM_EXTENSION_COUNT,
+  CUSTOM_EXTENSION_PATTERN,
+  FIXED_EXTENSIONS
+};

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>파일 확장자 차단</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <main class="dashboard" aria-labelledby="page-title">
+        <header class="hero">
+          <p class="hero__eyebrow">Upload Security Policy</p>
+          <h1 id="page-title" class="hero__title">파일 확장자 차단</h1>
+          <p class="hero__description">
+            고정 확장자 차단 여부를 설정하고, 커스텀 확장자를 추가 또는 삭제할 수 있습니다.
+          </p>
+        </header>
+
+        <div
+          id="status-message"
+          class="status-message"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+
+        <div id="page-loading" class="loading-panel">
+          <span class="loading-panel__spinner" aria-hidden="true"></span>
+          <span>정책 정보를 불러오는 중입니다.</span>
+        </div>
+
+        <div id="page-content" class="content-grid is-loading">
+          <section class="panel">
+            <div class="panel__header">
+              <div>
+                <p class="panel__eyebrow">고정 정책</p>
+                <h2 class="panel__title">고정 확장자</h2>
+              </div>
+            </div>
+            <p class="panel__description">
+              체크하면 해당 확장자가 차단됩니다. 변경 즉시 저장됩니다.
+            </p>
+            <div id="fixed-extension-list" class="fixed-grid"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__header panel__header--space-between">
+              <div>
+                <p class="panel__eyebrow">직접 추가</p>
+                <h2 class="panel__title">커스텀 확장자</h2>
+              </div>
+              <span id="custom-count" class="count-badge">현재 0/200</span>
+            </div>
+            <p class="panel__description">
+              영문과 숫자만 입력할 수 있으며, 점(.)은 자동으로 제거됩니다.
+            </p>
+
+            <form id="custom-extension-form" class="custom-form" novalidate>
+              <label class="sr-only" for="custom-extension-input">커스텀 확장자 입력</label>
+              <input
+                id="custom-extension-input"
+                class="custom-form__input"
+                type="text"
+                maxlength="20"
+                autocomplete="off"
+                placeholder="예: zip"
+              />
+              <button
+                id="custom-extension-submit"
+                class="custom-form__button"
+                type="submit"
+              >
+                추가
+              </button>
+            </form>
+
+            <ul id="custom-extension-list" class="tag-list"></ul>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="/vendor/jquery.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/main.js"></script>
+  </body>
+</html>
